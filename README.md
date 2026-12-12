@@ -2,8 +2,8 @@
 
 A to-do list web app with user accounts, built for the ATF Challenge warm-up exercise.
 
-- **Live URL:** not deployed yet
-- **Test account:** to be added with the live URL
+- **Live URL:** https://atf-todo-warmup.vercel.app
+- **Test account:** sent to the judges with the submission
 
 ## What was built
 
@@ -15,11 +15,11 @@ A to-do list web app with user accounts, built for the ATF Challenge warm-up exe
 
 ## Stack and hosting
 
-| Part     | Choice                                                                      |
-| -------- | --------------------------------------------------------------------------- |
-| App      | Next.js and TypeScript. The pages and the API are one project.              |
-| Database | Postgres through `pg`. Local runs use PGlite, an embedded Postgres.         |
-| Hosting  | Intended for Vercel with a Neon Postgres database. Any Node host will work. |
+| Part     | Choice                                                              |
+| -------- | ------------------------------------------------------------------- |
+| App      | Next.js and TypeScript. The pages and the API are one project.      |
+| Database | Postgres through `pg`. Local runs use PGlite, an embedded Postgres. |
+| Hosting  | Vercel, with a Neon Postgres database. Both run in London.          |
 
 ## Run it locally
 
@@ -58,5 +58,6 @@ The tests start the production build with an in-memory database and call it over
 
 ## Known issues
 
+- Some networks block or fail to reach `*.vercel.app` addresses. If the live URL times out, try another connection, such as mobile data.
 - There is no password reset, and email addresses are not verified.
 - Changes made on another device appear after a refresh, not live.
