@@ -11,7 +11,7 @@ export class HttpError extends Error {
   }
 }
 
-type Context = { params: Promise<{ id: string }> };
+type Context = { params: Promise<{ id?: string } | undefined> };
 
 /** Turns thrown HttpErrors into JSON and rejects cross-site writes. */
 export function route(
@@ -44,9 +44,10 @@ export function userRoute(
   return route(async (request, context) => {
     const user = await getUser();
     if (!user) throw new HttpError(401, "Please log in to continue.");
-    const { id } = await context.params;
+    // Next.js resolves params to undefined on routes without an [id].
+    const id = (await context.params)?.id;
     if (id !== undefined && !UUID.test(id)) throw notFound();
-    return handler(user, request, id);
+    return handler(user, request, id ?? "");
   });
 }
 
