@@ -2,7 +2,7 @@
 
 A to-do list web app with user accounts, built for the ATF Challenge warm-up exercise.
 
-- **Live URL:** https://atf-todo.davidemmanuel.dev (backup: https://atf-todo-warmup.vercel.app)
+- **Live URL:** https://atf-todo.davidemmanuel.dev
 - **Test account:** sent to the judges with the submission
 
 ## What was built
@@ -58,6 +58,5 @@ The tests start the production build with an in-memory database and call it over
 
 ## Known issues
 
-- Some networks fail to reach `*.vercel.app` addresses, so the backup URL may time out. Use the main live URL.
 - There is no password reset, and email addresses are not verified.
 - Changes made on another device appear after a refresh, not live.
